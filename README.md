@@ -1,5 +1,7 @@
 # Continues MCP
 
+[![Dart CI](https://github.com/shah77pc/continues-mcp/actions/workflows/dart-ci.yml/badge.svg?branch=main)](https://github.com/shah77pc/continues-mcp/actions/workflows/dart-ci.yml)
+
 Continues provides three Dart MCP entry points for working in a shared UIDE workspace: `continues` for background edits, `parallel` for concurrent file writers, and `super` for coordinated Claude Code agents. Each mode returns progress through later tool results so the lead can keep working while edits run.
 
 ## Architecture at a glance
