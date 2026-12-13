@@ -1,0 +1,10 @@
+﻿.dart_tool/
+build/
+.claude/
+.uide/
+.mcp.json
+.env*
+*.db
+*.sqlite*
+*.log
+*.exe

@@ -1,0 +1,14 @@
+name: continues
+description: MCP server that lets Claude Code type into a uide workspace in the background and see what other agents type, without pausing for replies.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  uide_server:
+    path: ../ultimateide/server
+
+dev_dependencies:
+  test: ^1.25.0
