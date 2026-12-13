@@ -1,11 +1,17 @@
-![Continues MCP project overview](assets/project-panel.png)
+# Continues MCP
 
-<details>
-<summary>Technical documentation and build notes</summary>
+Continues provides three Dart MCP entry points for working in a shared UIDE workspace: `continues` for background edits, `parallel` for concurrent file writers, and `super` for coordinated Claude Code agents. Each mode returns progress through later tool results so the lead can keep working while edits run.
 
-**Build dependency:** `pubspec.yaml` points to a separate local `uide_server` package at `../ultimateide/server`. That package is not included in this repository. Place it at that relative path before running the build commands below.
-# continues
+## Architecture at a glance
 
+- **Shared editor hub:** file reads come from a local copy updated by hub events. Changes from other agents appear in subsequent tool results.
+- **Ordered edits:** `type`, `rewrite`, and `edit` enqueue work by file. Failed jobs block later jobs on that file until the failure is observed.
+- **Parallel writers:** separate Claude Code sessions can write whole files or patch blocks, with concurrent jobs limited by `--jobs`.
+- **Agent coordination:** `super` adds named agents, file ownership, messages, status, and lead-defined checks. Sub-agents can work inside an agent's assigned files.
+
+**Build dependency:** `pubspec.yaml` references a separate local `uide_server` package at `../ultimateide/server`. Place that package at the same relative path before running the build commands. It is not bundled in this repository.
+
+## Detailed behavior and commands
 An MCP server that lets Claude Code work in a uide workspace the way a person works at a
 shared editor: it keeps typing while it goes on thinking, and it sees what others type
 without asking.
@@ -172,5 +178,3 @@ same program: the compiled executable, or `dart` with the script or snapshot whe
 `dart run`.
 
 `.mcp.json` registers it as `super`; the tools show up as `mcp__super__<name>`.
-
-</details>
