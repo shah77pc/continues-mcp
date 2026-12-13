@@ -9,7 +9,7 @@ Continues provides three Dart MCP entry points for working in a shared UIDE work
 - **Parallel writers:** separate Claude Code sessions can write whole files or patch blocks, with concurrent jobs limited by `--jobs`.
 - **Agent coordination:** `super` adds named agents, file ownership, messages, status, and lead-defined checks. Sub-agents can work inside an agent's assigned files.
 
-**Build dependency:** `pubspec.yaml` references the local `uide_server` package at `../ultimateide/server`. Place that sibling package at the same relative path before running the build commands.
+**Hub library:** `packages/uide_server/` supplies the local hub client and server code used by the MCP tools and tests. `dart pub get` resolves it from this repository.
 
 ## Detailed behavior and commands
 

@@ -8,7 +8,7 @@ environment:
 
 dependencies:
   uide_server:
-    path: ../ultimateide/server
+    path: packages/uide_server
 
 dev_dependencies:
   test: ^1.25.0

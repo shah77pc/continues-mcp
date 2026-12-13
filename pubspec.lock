@@ -340,7 +340,7 @@ packages:
   uide_server:
     dependency: "direct main"
     description:
-      path: "../ultimateide/server"
+      path: "packages/uide_server"
       relative: true
     source: path
     version: "0.1.0"
