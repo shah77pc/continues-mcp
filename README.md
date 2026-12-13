@@ -12,6 +12,7 @@ Continues provides three Dart MCP entry points for working in a shared UIDE work
 **Build dependency:** `pubspec.yaml` references a separate local `uide_server` package at `../ultimateide/server`. Place that package at the same relative path before running the build commands. It is not bundled in this repository.
 
 ## Detailed behavior and commands
+
 An MCP server that lets Claude Code work in a uide workspace the way a person works at a
 shared editor: it keeps typing while it goes on thinking, and it sees what others type
 without asking.
@@ -50,7 +51,7 @@ dart compile exe bin/continues.dart -o build/continues.exe
 It needs a running uide hub for the folder: `UIDE_URL`, else the nearest `.uide/hub.json`
 whose hub still answers. If this folder's hub is stopped, that is a parent folder's hub, so
 the first tool result names the root that paths are relative to.
-`.mcp.json` registers it for Claude Code sessions opened here; the tools show up as
+A local `.mcp.json` can register it for Claude Code sessions opened here; the tools show up as
 `mcp__continues__<name>`. It can run next to the `uide` server.
 
 ```
@@ -105,7 +106,7 @@ dart compile exe bin/parallel.dart -o build/parallel.exe
 parallel [--name <agent>] [--jobs <n>]
 ```
 
-`.mcp.json` registers it as `parallel`; the tools show up as `mcp__parallel__<name>`.
+A local `.mcp.json` can register it as `parallel`; the tools show up as `mcp__parallel__<name>`.
 
 ## The super version
 
@@ -177,4 +178,4 @@ the lead starts itself: `--name` is required, `--jobs` is how many sub-agents ru
 same program: the compiled executable, or `dart` with the script or snapshot when run with
 `dart run`.
 
-`.mcp.json` registers it as `super`; the tools show up as `mcp__super__<name>`.
+A local `.mcp.json` can register it as `super`; the tools show up as `mcp__super__<name>`.
